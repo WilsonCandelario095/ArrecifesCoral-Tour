@@ -102,35 +102,7 @@
 
 	</scene>
 
-	<scene name="scene_georginas" title="coralcerebro1" onstart="stopsound(all); playsound(georginas, audios/georginas.mp3, true, 0.8);" thumburl="panos/coralcerebro1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
-		
-		<control bouncinglimits="calc:image.cube ? true : false" />
-
-		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
-
-		<preview url="panos/coralcerebro1.tiles/preview.jpg" />
-
-		<image>
-			<cube url="panos/coralcerebro1.tiles/pano_%s.jpg" />
-		</image>
-
-	</scene>
-
-	<scene name="scene_coralcerebro" title="coralcerebro2" onstart="stopsound(all); playsound(coralCerebro, audios/coralCerebro.mp3, true, 0.8);" thumburl="panos/coralcerebro2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
-		
-		<control bouncinglimits="calc:image.cube ? true : false" />
-
-		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
-
-		<preview url="panos/coralcerebro2.tiles/preview.jpg" />
-
-		<image>
-			<cube url="panos/coralcerebro2.tiles/pano_%s.jpg" />
-		</image>
-
-	</scene>
-
-	<scene name="scene_3" title="coralcerebro3" onstart="stopsound(all);" thumburl="panos/coralcerebro3.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_coralcerebro" title="coralcerebro" onstart="stopallsounds(); playsound(coralCerebro, 'audios/coralCerebro.mp3', false, 0.8);" thumburl="panos/coralcerebro3.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.cube ? true : false" />
 
@@ -144,7 +116,7 @@
 
 	</scene>
 
-	<scene name="scene_erizo1" title="erizo1" onstart="stopsound(all);" thumburl="panos/erizo1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_erizo" title="erizo" onstart="stopallsounds(); playsound(erizo, 'audios/erizoMarEspinasLargas.mp3', false, 0.8);" thumburl="panos/erizo1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.cube ? true : false" />
 
@@ -158,7 +130,7 @@
 
 	</scene>
 
-	<scene name="scene_esponja1" title="esponja1" onstart="stopsound(all);" thumburl="panos/esponja1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_georginas" title="Georgina" onstart="stopallsounds(); playsound(georginas, 'audios/georginas.mp3', false, 0.8);" thumburl="panos/esponja1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.cube ? true : false" />
 
@@ -172,21 +144,7 @@
 
 	</scene>
 
-	<scene name="scene_esponjaroja1" title="esponjaroja1" onstart="stopsound(all);" thumburl="panos/esponjaroja1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
-		
-		<control bouncinglimits="calc:image.cube ? true : false" />
-
-		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
-
-		<preview url="panos/esponjaroja1.tiles/preview.jpg" />
-
-		<image>
-			<cube url="panos/esponjaroja1.tiles/pano_%s.jpg" />
-		</image>
-
-	</scene>
-
-	<scene name="scene_esponjaroja2" title="esponjaroja2" onstart="stopsound(all);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_esponjas" title="esponjas" onstart="stopallsounds(); playsound(esponjas, 'audios/esponjasAmarrilas.mp3', false, 0.8);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.cube ? true : false" />
 
@@ -200,7 +158,21 @@
 
 	</scene>
 
-	<scene name="scene_final360" title="Final" isvideopano="true" onstart="stopsound(all);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_esponjaroja" title="esponjaroja" onstart="stopallsounds(); playsound(esponjaroja, 'audios/esponjaArbolRoja.mp3', false, 0.8);" thumburl="panos/esponjaroja1.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+		
+		<control bouncinglimits="calc:image.cube ? true : false" />
+
+		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
+
+		<preview url="panos/esponjaroja1.tiles/preview.jpg" />
+
+		<image>
+			<cube url="panos/esponjaroja1.tiles/pano_%s.jpg" />
+		</image>
+
+	</scene>
+
+	<scene name="scene_fondoMarino" title="Final" isvideopano="true" onstart="stopallsounds(); playsound(fondoMarino, 'audios/fondoMarino.mp3', false, 0.8);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.sphere ? true : false" />
 
