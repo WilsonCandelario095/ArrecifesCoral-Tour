@@ -85,6 +85,14 @@
 
 		<preview url="panos/coralcerebro1.tiles/preview.jpg" />
 
+		<hotspot name="cartel_bienvenida"
+		         url="images/bienvenida.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_bienvenida].visible,false);"
+		         />
+
 		<plugin name="video"
 		        url="plugins/videoplayer.js"
 		        videourl="images/inicio.mp4"
@@ -110,6 +118,14 @@
 
 		<preview url="panos/coralcerebro3.tiles/preview.jpg" />
 
+		<hotspot name="cartel_coral_cerebro"
+		         url="images/coral_cerebro.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_coral_cerebro].visible,false);"
+		         />
+
 		<image>
 			<cube url="panos/coralcerebro3.tiles/pano_%s.jpg" />
 		</image>
@@ -123,6 +139,14 @@
 		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
 
 		<preview url="panos/erizo1.tiles/preview.jpg" />
+
+		<hotspot name="cartel_erizo"
+		         url="images/erizo.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_erizo].visible,false);"
+		         />
 
 		<image>
 			<cube url="panos/erizo1.tiles/pano_%s.jpg" />
@@ -138,6 +162,14 @@
 
 		<preview url="panos/esponja1.tiles/preview.jpg" />
 
+		<hotspot name="cartel_georginas"
+		         url="images/georginas.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_georginas].visible,false);"
+		         />
+
 		<image>
 			<cube url="panos/esponja1.tiles/pano_%s.jpg" />
 		</image>
@@ -151,6 +183,14 @@
 		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
 
 		<preview url="panos/esponjaroja2.tiles/preview.jpg" />
+
+		<hotspot name="cartel_esponjas_amarillas"
+		         url="images/esponjas_amarillas.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_esponjas_amarillas].visible,false);"
+		         />
 
 		<image>
 			<cube url="panos/esponjaroja2.tiles/pano_%s.jpg" />
@@ -166,6 +206,14 @@
 
 		<preview url="panos/esponjaroja1.tiles/preview.jpg" />
 
+		<hotspot name="cartel_esponjas_rojas"
+		         url="images/esponjas_rojas.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_esponjas_rojas].visible,false);"
+		         />
+
 		<image>
 			<cube url="panos/esponjaroja1.tiles/pano_%s.jpg" />
 		</image>
@@ -179,6 +227,31 @@
 		<view hlookat="0.0" vlookat="0.0" fovtype="MFOV" fov="120" maxpixelzoom="2.0" fovmin="70" fovmax="140" limitview="auto" />
 
 		<preview url="panos/esponjaroja2.tiles/preview.jpg" />
+
+		<hotspot name="cartel_creditos"
+		         url="images/creditos.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         onclick="set(hotspot[cartel_creditos].visible,false); set(hotspot[cartel_referencias].visible,true);"
+		         />
+
+		<hotspot name="cartel_referencias"
+		         url="images/referencias.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         visible="false"
+		         onclick="set(hotspot[cartel_referencias].visible,false); set(hotspot[cartel_fin].visible,true);"
+		         />
+
+		<hotspot name="cartel_fin"
+		         url="images/fin.png"
+		         ath="0" atv="0" torigin="view" oy="-35"
+		         width="1600" height="900" depth="1000"
+		         distorted="true" scale="0.75" zorder="100"
+		         visible="false"
+		         />
 
 		<plugin name="video"
 		        url="plugins/videoplayer.js"
