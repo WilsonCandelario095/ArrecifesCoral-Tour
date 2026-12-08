@@ -172,7 +172,7 @@
 
 	</scene>
 
-	<scene name="scene_fondoMarino" title="Final" isvideopano="true" onstart="stopallsounds(); playsound(fondoMarino, 'audios/fondoMarino.mp3', false, 0.8);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
+	<scene name="scene_fondoMarino" title="final" isvideopano="true" onstart="stopallsounds(); playsound(fondoMarino, 'audios/fondoMarino.mp3', false, 0.8);" thumburl="panos/esponjaroja2.tiles/thumb.jpg" lat="" lng="" alt="" heading="">
 		
 		<control bouncinglimits="calc:image.sphere ? true : false" />
 
