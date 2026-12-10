@@ -2,11 +2,73 @@
 
 	<include url="skin/vtourskin.xml" />
 
+	<plugin name="toolbox" 
+		url="plugins/toolbox/toolboxV2.js"
+		preload="true"
+		keep="true"
+		/>
+
+	<layer name="intro" type="container" keep="true" width="100%" height="100%" bgcolor="0x000000" bgalpha="0.80" zorder="9999" enabled="true" bgcapture="true" onloaded="on_intro_loaded();" onclick="on_intro_click();">
+
+		<layer name="intro_logo" url="images/logo.png" align="center" y="-70" scale="0.2" enabled="false" alpha="0" />
+
+		<layer name="intro_guide" url="images/help_desktop.png" align="center" y="80" scale="1" enabled="false" alpha="0" />
+
+	</layer>
+	
 	<plugin name="soundinterface"
 	        url="plugins/soundinterface.js"
 	        preload="true"
 	        autostart="false"
 	        />
+
+	<!-- ═══════════════════════════════════════
+	     ACCIONES DE LA INTRO
+	═══════════════════════════════════════ -->
+
+	<action name="on_intro_loaded">
+		set(hotspot[spot_nav_1].visible, false);
+		delayedcall(2,
+			tween(layer[intro_logo].alpha,  1, 1.2);
+			tween(layer[intro_guide].alpha, 1, 1.2);
+		);
+		set(hotspot[spot_nav_1].visible, false);
+		set(hotspot[spot_nav_2].visible, false);
+	</action>
+
+	<action name="on_intro_click">
+		tween(layer[intro].alpha, 0, 0.8);
+		set(layer[intro].enabled, false);
+		set(hotspot[intro_imagen].visible, true);
+		tween(hotspot[intro_imagen].alpha, 1, 1.0);
+	</action>
+
+	<action name="on_intro_imagen_click">
+		tween(hotspot[intro_imagen].alpha, 0, 0.8);
+		delayedcall(0.85, set(hotspot[intro_imagen].visible, false));
+		set(hotspot[spot_nav_1].visible, true);
+		set(hotspot[spot_nav_2].visible, true);
+	</action>
+
+	<action name="open_scene_poster">
+		set(hotspot[%1].visible, true);
+		set(hotspot[%2].visible, false);
+		for(set(i,0), i LT hotspot.count, inc(i),
+			if(hotspot[get(i)].group == 'scene_polygonal',
+				set(hotspot[get(i)].visible, false);
+			);
+		);
+	</action>
+
+	<action name="close_scene_poster">
+		set(hotspot[%1].visible, false);
+		set(hotspot[%2].visible, true);
+		for(set(i,0), i LT hotspot.count, inc(i),
+			if(hotspot[get(i)].group == 'scene_polygonal',
+				set(hotspot[get(i)].visible, true);
+			);
+		);
+	</action>
 
 	<!-- customize skin settings: maps, gyro, webvr, thumbnails, tooltips, layout, design, ... -->
 	<skin_settings maps="false"
@@ -90,7 +152,16 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_bienvenida].visible,false);"
+		         onclick="set(hotspot[cartel_bienvenida].visible,false); set(hotspot[nadando_inicio].visible,true);"
+		         />
+
+		<hotspot name="nadando_inicio"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="false"
+		         onclick="loadscene(scene_coralcerebro, null, MERGE, get(skin_settings.loadscene_blend_next));"
 		         />
 
 		<plugin name="video"
@@ -123,8 +194,39 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_coral_cerebro].visible,false);"
+		         visible="false"
+		         onclick="close_scene_poster(cartel_coral_cerebro,nadando_coralcerebro);"
 		         />
+
+		<hotspot name="nadando_coralcerebro"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="true"
+		         onclick="loadscene(scene_erizo, null, MERGE, get(skin_settings.loadscene_blend_next));"
+		         />
+
+		<hotspot name="newhs_1"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_coral_cerebro,nadando_coralcerebro);">
+			<point ath="5.404009594059573" atv="23.52892747466267" />
+			<point ath="4.895922188602867" atv="27.7863487232767" />
+			<point ath="8.01906911111729" atv="33.24997087507598" />
+			<point ath="11.729117432159399" atv="33.517222095545534" />
+			<point ath="11.649779502064405" atv="31.65478178211593" />
+			<point ath="17.13375068463074" atv="31.85363093258026" />
+			<point ath="18.668354471552448" atv="35.10507752800876" />
+			<point ath="31.65737843970578" atv="40.320621331539776" />
+			<point ath="35.53253139980279" atv="38.704178645009435" />
+			<point ath="37.071852627214184" atv="23.141281223567724" />
+			<point ath="26.932260760939926" atv="13.697965265544891" />
+			<point ath="16.851429056737288" atv="13.82513310721683" />
+			<point ath="9.065938648015049" atv="18.05933634615355" />
+		</hotspot>
 
 		<image>
 			<cube url="panos/coralcerebro3.tiles/pano_%s.jpg" />
@@ -145,8 +247,57 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_erizo].visible,false);"
+		         visible="false"
+		         onclick="close_scene_poster(cartel_erizo,nadando_erizo);"
 		         />
+
+		<hotspot name="nadando_erizo"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="true"
+		         onclick="loadscene(scene_georginas, null, MERGE, get(skin_settings.loadscene_blend_next));"
+		         />
+
+		<hotspot name="newhs_2"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_erizo,nadando_erizo);">
+			<point ath="-70.17407363423797" atv="75.8474821625164" />
+			<point ath="-67.06682748603919" atv="68.73625058170845" />
+			<point ath="-33.915461242700644" atv="67.01940888732574" />
+			<point ath="-9.834171968338751" atv="74.13682399985663" />
+			<point ath="-58.33830591445968" atv="80.74570336307049" />
+		</hotspot>
+
+		<hotspot name="newhs_3"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_erizo,nadando_erizo);">
+			<point ath="66.61201522827065" atv="49.743	742677124416" />
+			<point ath="82.17832298536803" atv="53.87611166759739" />
+			<point ath="88.89433450457796" atv="44.25709173261588" />
+			<point ath="76.22018933602999" atv="38.15988782787667" />
+			<point ath="67.0630929105489" atv="42.38497857943418" />
+		</hotspot>
+
+		<hotspot name="newhs_4"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_erizo,nadando_erizo);">
+			<point ath="130.57550099469384" atv="36.066632826005566" />
+			<point ath="133.13579541603886" atv="43.24048553960834" />
+			<point ath="143.7491803655489" atv="43.536201115365586" />
+			<point ath="144.41305962414714" atv="34.332647353908904" />
+			<point ath="135.76679883039165" atv="31.715475289743896" />
+		</hotspot>
 
 		<image>
 			<cube url="panos/erizo1.tiles/pano_%s.jpg" />
@@ -167,8 +318,76 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_georginas].visible,false);"
+		         visible="false"
+		         onclick="close_scene_poster(cartel_georginas,nadando_georginas);"
 		         />
+
+		<hotspot name="nadando_georginas"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="true"
+		         onclick="loadscene(scene_esponjas, null, MERGE, get(skin_settings.loadscene_blend_next));"
+		         />
+
+		<hotspot name="newhs_1"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_georginas,nadando_georginas);">
+			<point ath="-36.470853382798225" atv="18.466609925104493" />
+			<point ath="-40.63019298503565" atv="32.347806292373704" />
+			<point ath="-20.10583818709631" atv="39.61301986877516" />
+			<point ath="-9.301336085860157" atv="29.233637156122658" />
+			<point ath="-18.645877992651208" atv="14.451076977500652" />
+			<point ath="-30.88252765757761" atv="10.795758874149199" />
+		</hotspot>
+
+		<hotspot name="newhs_2"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_georginas,nadando_georginas);">
+			<point ath="18.262098140575574" atv="13.187458418886553" />
+			<point ath="20.585248691938943" atv="17.651570342237903" />
+			<point ath="24.15213705235641" atv="15.815580560846389" />
+			<point ath="26.636196990576536" atv="25.472838066927398" />
+			<point ath="37.717832336480114" atv="17.449910669367043" />
+			<point ath="28.957317673487523" atv="7.539251465382396" />
+			<point ath="21.103193422526545" atv="7.6378660165206" />
+		</hotspot>
+
+		<hotspot name="newhs_3"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_georginas,nadando_georginas);">
+			<point ath="-83.53072702295344" atv="12.84542789910135" />
+			<point ath="-77.21932307773073" atv="5.7218082812800155" />
+			<point ath="-79.76169077640401" atv="-4.581899155931218" />
+			<point ath="-88.73366882071929" atv="-8.266066426262807" />
+			<point ath="-94.89399164521598" atv="1.7178766794957114" />
+			<point ath="-95.35774813440469" atv="10.227179478457874" />
+		</hotspot>
+
+		<hotspot name="newhs_4"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_georginas,nadando_georginas);">
+			<point ath="125.17750478063789" atv="10.47332288822649" />
+			<point ath="112.76124938732673" atv="23.41994443575903" />
+			<point ath="119.05377833168859" atv="51.59668230623363" />
+			<point ath="149.02549668234758" atv="32.63599259617859" />
+			<point ath="170.90006496000382" atv="43.25117012799836" />
+			<point ath="169.51100887708958" atv="25.61221119921245" />
+			<point ath="139.64365562237967" atv="-1.7659979282613945" />
+		</hotspot>
 
 		<image>
 			<cube url="panos/esponja1.tiles/pano_%s.jpg" />
@@ -189,8 +408,50 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_esponjas_amarillas].visible,false);"
+		         visible="false"
+		         onclick="close_scene_poster(cartel_esponjas_amarillas,nadando_esponjas);"
 		         />
+
+		<hotspot name="nadando_esponjas"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="true"
+		         onclick="loadscene(scene_esponjaroja, null, MERGE, get(skin_settings.loadscene_blend_next));"
+		         />
+
+		<hotspot name="newhs_1"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_amarillas,nadando_esponjas);">
+			<point ath="44.54476741982796" atv="30.40027497262197" />
+			<point ath="49.639495209320444" atv="32.04713138701783" />
+			<point ath="50.52280744170616" atv="30.382859109764944" />
+			<point ath="58.44843285411076" atv="27.278849968584538" />
+			<point ath="72.87185117524001" atv="5.148338335296528" />
+			<point ath="57.28984714462092" atv="-1.8877741512396213" />
+			<point ath="46.8004751478054" atv="7.107930125767058" />
+			<point ath="40.149991037878976" atv="10.32470505019725" />
+			<point ath="40.60476607945975" atv="23.211266105091354" />
+		</hotspot>
+
+		<hotspot name="newhs_2"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_amarillas,nadando_esponjas);">
+			<point ath="-4.161956739159621" atv="1.939797385575312" />
+			<point ath="-4.556736418112621" atv="9.990910198699194" />
+			<point ath="-6.445008522195508" atv="11.55918844757288" />
+			<point ath="-7.374859320552787" atv="19.748669508005367" />
+			<point ath="-14.647912799549943" atv="11.565937570550531" />
+			<point ath="-15.323399519596364" atv="6.48320334569935" />
+			<point ath="-10.490863558604644" atv="2.887706995076671" />
+		</hotspot>
 
 		<image>
 			<cube url="panos/esponjaroja2.tiles/pano_%s.jpg" />
@@ -211,8 +472,69 @@
 		         ath="0" atv="0" torigin="view" oy="-35"
 		         width="1600" height="900" depth="1000"
 		         distorted="true" scale="0.75" zorder="100"
-		         onclick="set(hotspot[cartel_esponjas_rojas].visible,false);"
+		         visible="false"
+		         onclick="close_scene_poster(cartel_esponjas_rojas,nadando_esponjaroja);"
 		         />
+
+		<hotspot name="nadando_esponjaroja"
+		         url="images/nadando.png"
+		         ath="0" atv="0" torigin="view" oy="180"
+		         width="120" height="85" depth="1000"
+		         distorted="true" scale="0.75" zorder="110"
+		         visible="true"
+		         onclick="loadscene(scene_fondoMarino, null, MERGE, get(skin_settings.loadscene_blend_next));"
+		         />
+
+		<hotspot name="newhs_1"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_rojas,nadando_esponjaroja);">
+			<point ath="-3.4516894163330676" atv="-5.337293689007875" />
+			<point ath="-5.576446605488513" atv="11.11220052560499" />
+			<point ath="1.374832589044388" atv="12.81138541555264" />
+			<point ath="2.331225212528352" atv="-5.814363525611108" />
+		</hotspot>
+
+		<hotspot name="newhs_2"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_rojas,nadando_esponjaroja);">
+			<point ath="-104.22497083834608" atv="-10.788507595531943" />
+			<point ath="-103.9773837670873" atv="13.274447900209333" />
+			<point ath="-95.2103553471573" atv="20.14347372141745" />
+			<point ath="-91.14705078906479" atv="15.414733350544402" />
+			<point ath="-93.2972769712431" atv="-20.45944940889636" />
+		</hotspot>
+
+		<hotspot name="newhs_3"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_rojas,nadando_esponjaroja);">
+			<point ath="121.39415990899789" atv="12.499739559158682" />
+			<point ath="99.877101492642" atv="24.49240217233762" />
+			<point ath="98.97675709818859" atv="40.03266090929101" />
+			<point ath="122.01965576826444" atv="42.84874952824545" />
+			<point ath="141.29325585291676" atv="19.588469052998736" />
+			<point ath="130.91026387456427" atv="10.786836029396211" />
+		</hotspot>
+
+		<hotspot name="newhs_4"
+		         group="scene_polygonal"
+		         fillcolor="0xFFD54F" fillalpha="0.45"
+		         bordercolor="0xFFF59D" borderalpha="0.95" borderwidth="3"
+		         zorder="10"
+		         onclick="open_scene_poster(cartel_esponjas_rojas,nadando_esponjaroja);">
+			<point ath="13.427337775794285" atv="0.9945271688980855" />
+			<point ath="11.88785563912279" atv="13.835720436853311" />
+			<point ath="20.5254737070091" atv="16.68231815163295" />
+			<point ath="23.598053943508376" atv="-3.285807469632192" />
+		</hotspot>
 
 		<image>
 			<cube url="panos/esponjaroja1.tiles/pano_%s.jpg" />
